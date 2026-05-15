@@ -23,12 +23,67 @@
             </p>
         </section>
 
+<section class="recherche">
+    <h2>Rechercher un événement</h2>
+
+    <form method="get" action="index.php">
+        <p>
+            <label for="categorie">Catégorie :</label>
+            <select name="categorie" id="categorie">
+                <option value="">Toutes</option>
+                <option value="Soirée">Soirée</option>
+                <option value="Sport">Sport</option>
+                <option value="Culture">Culture</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="association">Association :</label>
+            <input type="text" name="association" id="association">
+        </p>
+
+        <p>
+            <label for="date_evenement">Date :</label>
+            <input type="date" name="date_evenement" id="date_evenement">
+        </p>
+
+        <p>
+            <input type="submit" value="Rechercher" class="bouton">
+            <a href="index.php" class="bouton-secondaire">Réinitialiser</a>
+        </p>
+    </form>
+</section>
+
         <section class="evenements">
     <h2>Événements à venir</h2>
 
-    <?php $reponse = $bdd->query('SELECT * FROM evenements ORDER BY date_evenement ASC');
-    while ($donnees = $reponse->fetch())
-    {?>
+  <?php
+$sql = 'SELECT * FROM evenements WHERE 1';
+$parametres = array();
+
+if (isset($_GET['categorie']) && $_GET['categorie'] != '') {
+    $sql = $sql . ' AND categorie = ?';
+    $parametres[] = $_GET['categorie'];
+}
+
+if (isset($_GET['association']) && $_GET['association'] != '') {
+    $sql = $sql . ' AND association LIKE ?';
+    $parametres[] = '%' . $_GET['association'] . '%';
+}
+
+if (isset($_GET['date_evenement']) && $_GET['date_evenement'] != '') {
+    $sql = $sql . ' AND date_evenement = ?';
+    $parametres[] = $_GET['date_evenement'];
+}
+
+$sql = $sql . ' ORDER BY date_evenement ASC';
+
+$reponse = $bdd->prepare($sql);
+$reponse->execute($parametres);
+
+while ($donnees = $reponse->fetch())
+{
+?>
         <article class="carte-evenement">
     <button class="bouton-accordeon">
         <?php echo htmlspecialchars($donnees['titre']); ?>

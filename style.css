@@ -166,3 +166,77 @@ footer {
     border-top: none;
     background-color: white;
 }
+.recherche {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.recherche form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: end;
+}
+
+.recherche p {
+    margin: 0;
+}
+
+.recherche label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.recherche input,
+.recherche select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.bouton-secondaire {
+    display: inline-block;
+    margin-left: 10px;
+    color: #14213d;
+    background-color: #e5e5e5;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.bouton-secondaire:hover {
+    background-color: #d4d4d4;
+}
+.formulaire p {
+    margin-bottom: 15px;
+}
+
+.formulaire label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.formulaire input[type="text"],
+.formulaire input[type="email"],
+.formulaire input[type="password"] {
+    width: 100%;
+    max-width: 400px;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.message-succes {
+    color: green;
+    font-weight: bold;
+}
+
+.message-erreur {
+    color: red;
+    font-weight: bold;
+}
