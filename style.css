@@ -143,3 +143,26 @@ footer {
         width: 95%;
     }
 }
+.bouton-accordeon {
+    width: 100%;
+    padding: 15px;
+    background-color: #14213d;
+    color: white;
+    border: none;
+    text-align: left;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.bouton-accordeon:hover {
+    background-color: #1f3158;
+}
+
+.details-evenement {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-top: none;
+    background-color: white;
+}

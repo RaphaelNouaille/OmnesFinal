@@ -1,3 +1,4 @@
+<?php include("includes/connexionBDD.php"); ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,22 +9,11 @@
 </head>
 
 <body>
-   <header>
-    <img src="image\logo.webp" alt="Logo OmnesEvent" class="logo">
 
-    <div class="titre-header">
-        <h1>OmnesEvent</h1>
-        <p>La plateforme des événements étudiants d'Omnes</p>
-    </div>
-</header>
-
-    <nav>
-        <a href="index.php">Accueil</a>
-        <a href="#">Événements</a>
-        <a href="#">Connexion</a>
-        <a href="#">Inscription</a>
-    </nav>
-
+   <?php include("includes/header.php"); ?>
+   <?php include("includes/menu.php"); ?>
+   
+   
     <main>
         <section class="presentation">
             <h2>Bienvenue sur OmnesEvent</h2>
@@ -34,28 +24,63 @@
         </section>
 
         <section class="evenements">
-            <h2>Événements à venir</h2>
+    <h2>Événements à venir</h2>
 
-            <article class="carte-evenement">
-                <h3>Soirée BDE</h3>
-                <p>Date : 15 juin 2026</p>
-                <p>Lieu : Campus Omnes</p>
-                <p>Catégorie : Soirée</p>
-                <a href="#">Voir l'événement</a>
-            </article>
+    <?php $reponse = $bdd->query('SELECT * FROM evenements ORDER BY date_evenement ASC');
+    while ($donnees = $reponse->fetch())
+    {?>
+        <article class="carte-evenement">
+    <button class="bouton-accordeon">
+        <?php echo htmlspecialchars($donnees['titre']); ?>
+    </button>
 
-            <article class="carte-evenement">
-                <h3>Tournoi de football</h3>
-                <p>Date : 20 juin 2026</p>
-                <p>Lieu : Terrain sportif</p>
-                <p>Catégorie : Sport</p>
-                <a href="#">Voir l'événement</a>
-            </article>
-        </section>
+    <div class="details-evenement">
+        <p>
+            <strong>Description :</strong>
+            <?php echo htmlspecialchars($donnees['description']); ?>
+        </p>
+
+        <p>
+            <strong>Date :</strong>
+            <?php echo htmlspecialchars($donnees['date_evenement']); ?>
+        </p>
+
+        <p>
+            <strong>Lieu :</strong>
+            <?php echo htmlspecialchars($donnees['lieu']); ?>
+        </p>
+
+        <p>
+            <strong>Catégorie :</strong>
+            <?php echo htmlspecialchars($donnees['categorie']); ?>
+        </p>
+
+        <p>
+            <strong>Association :</strong>
+            <?php echo htmlspecialchars($donnees['association']); ?>
+        </p>
+
+        <p>
+            <strong>Places disponibles :</strong>
+            <?php echo htmlspecialchars($donnees['capacite_max']); ?>
+        </p>
+
+        <a href="evenement.php?id=<?php echo $donnees['id']; ?>" class="bouton">
+            Voir la page complète
+        </a>
+    </div>
+</article>
+    <?php
+    }
+
+    $reponse->closeCursor();
+    ?>
+</section>
     </main>
 
-    <footer>
-        <p>Projet Web Dynamique - OmnesEvent</p>
-    </footer>
+    <?php include("includes/footer.php"); ?>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+
 </body>
 </html>
