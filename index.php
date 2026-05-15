@@ -1,4 +1,7 @@
-<?php include("includes/connexionBDD.php"); ?>
+<?php
+session_start();
+include("includes/connexionBDD.php");
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -122,6 +125,9 @@ while ($donnees = $reponse->fetch())
 
         <a href="evenement.php?id=<?php echo $donnees['id']; ?>" class="bouton">
             Voir la page complète
+        </a>
+        <a href="reserver.php?id=<?php echo $donnees['id']; ?>" class="bouton">
+        Réserver une place
         </a>
     </div>
 </article>

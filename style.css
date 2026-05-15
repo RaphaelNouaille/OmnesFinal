@@ -46,17 +46,32 @@ nav {
     padding: 15px;
     text-align: center;
     border-bottom: 1px solid #ddd;
+    position: relative;
 }
 
 nav a {
     color: #14213d;
     text-decoration: none;
-    margin: 0 12px;
+    margin: 0 20px;
     font-weight: bold;
 }
 
 nav a:hover {
     text-decoration: underline;
+}
+
+.utilisateur-connecte {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #666;
+    background-color: #f1f1f1;
+    font-size: 0.9em;
+    font-weight: normal;
+    padding: 6px 10px;
+    border-radius: 15px;
 }
 
 /* ===== CONTENU PRINCIPAL ===== */
@@ -239,4 +254,21 @@ footer {
 .message-erreur {
     color: red;
     font-weight: bold;
+}
+.utilisateur-connecte {
+    color: #555;
+    font-size: 0.9em;
+    font-weight: normal;
+    margin: 0 20px;
+}
+.formulaire textarea,
+.formulaire select,
+.formulaire input[type="number"],
+.formulaire input[type="date"] {
+    width: 100%;
+    max-width: 400px;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: Arial, Verdana, sans-serif;
 }
