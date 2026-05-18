@@ -57,18 +57,19 @@ include("includes/connexionBDD.php");
                         $capacite_max > 0
                     ) {
                         $requete = $bdd->prepare(
-                            'INSERT INTO evenements(titre, description, date_evenement, lieu, categorie, association, capacite_max)
-                             VALUES(?, ?, ?, ?, ?, ?, ?)'
+                        'INSERT INTO evenements(titre, description, date_evenement, lieu, categorie, association, capacite_max, id_organisateur)
+                        VALUES(?, ?, ?, ?, ?, ?, ?, ?)'
                         );
 
                         $requete->execute(array(
-                            $titre,
-                            $description,
-                            $date_evenement,
-                            $lieu,
-                            $categorie,
-                            $association,
-                            $capacite_max
+                        $titre,
+                        $description,
+                        $date_evenement,
+                        $lieu,
+                        $categorie,
+                        $association,
+                        $capacite_max,
+                        $_SESSION['id']
                         ));
 
                         echo '<p class="message-succes">L’événement a bien été créé.</p>';

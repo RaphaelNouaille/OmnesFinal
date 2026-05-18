@@ -272,3 +272,10 @@ footer {
     border-radius: 5px;
     font-family: Arial, Verdana, sans-serif;
 }
+.bouton-danger {
+    background-color: #b00020;
+}
+
+.bouton-danger:hover {
+    background-color: #8b0018;
+}
