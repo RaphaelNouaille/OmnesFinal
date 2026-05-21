@@ -1,6 +1,7 @@
 <?php
 session_start();
 include("includes/connexionBDD.php");
+include("includes/waiting_list_functions.php");
 ?>
 
 <!DOCTYPE html>
@@ -33,37 +34,62 @@ include("includes/connexionBDD.php");
                 $id_evenement = (int) $_GET['id'];
                 $id_utilisateur = $_SESSION['id'];
 
-                $requete = $bdd->prepare('SELECT * FROM evenements WHERE id = ?');
-                $requete->execute(array($id_evenement));
-                $evenement = $requete->fetch();
+                try {
+                    $bdd->beginTransaction();
 
-                if (!$evenement) {
-                    echo '<p class="message-erreur">Cet événement n’existe pas.</p>';
-                }
-                else {
-                    $requete_deja = $bdd->prepare('SELECT COUNT(*) AS total FROM reservations WHERE id_utilisateur = ? AND id_evenement = ?');
-                    $requete_deja->execute(array($id_utilisateur, $id_evenement));
-                    $deja = $requete_deja->fetch();
+                    // Le verrou sur l'evenement serialise les reservations et protege la capacite maximale.
+                    $requete = $bdd->prepare('SELECT * FROM evenements WHERE id = ? FOR UPDATE');
+                    $requete->execute(array($id_evenement));
+                    $evenement = $requete->fetch();
 
-                    if ($deja['total'] > 0) {
-                        echo '<p class="message-erreur">Vous avez déjà réservé une place pour cet événement.</p>';
+                    if (!$evenement) {
+                        $bdd->rollBack();
+                        echo '<p class="message-erreur">Cet événement n’existe pas.</p>';
                     }
                     else {
-                        $requete_places = $bdd->prepare('SELECT COUNT(*) AS total FROM reservations WHERE id_evenement = ?');
-                        $requete_places->execute(array($id_evenement));
-                        $places = $requete_places->fetch();
+                        $requete_deja = $bdd->prepare(
+                            'SELECT id FROM reservations WHERE id_utilisateur = ? AND id_evenement = ? LIMIT 1'
+                        );
+                        $requete_deja->execute(array($id_utilisateur, $id_evenement));
 
-                        if ($places['total'] >= $evenement['capacite_max']) {
-                            echo '<p class="message-erreur">Cet événement est complet.</p>';
+                        if ($requete_deja->fetch()) {
+                            $bdd->commit();
+                            echo '<p class="message-succes">Vous êtes inscrit à cet événement.</p>';
                         }
                         else {
-                            $ajout = $bdd->prepare('INSERT INTO reservations(id_utilisateur, id_evenement) VALUES(?, ?)');
-                            $ajout->execute(array($id_utilisateur, $id_evenement));
+                            $nombre_inscrits = compterReservationsEvenement($bdd, $id_evenement);
 
-                            echo '<p class="message-succes">Votre réservation a bien été enregistrée.</p>';
-                            echo '<p>Événement : <strong>' . htmlspecialchars($evenement['titre']) . '</strong></p>';
+                            if ($nombre_inscrits >= (int) $evenement['capacite_max']) {
+                                $resultat_file = rejoindreFileAttente($bdd, $id_evenement, $id_utilisateur);
+                                $bdd->commit();
+
+                                if ($resultat_file == 'deja_attente') {
+                                    echo '<p class="message-succes">Vous êtes dans la file d’attente.</p>';
+                                } else {
+                                    echo '<p class="message-erreur">Événement complet.</p>';
+                                    echo '<p class="message-succes">Vous êtes dans la file d’attente.</p>';
+                                }
+                            }
+                            else {
+                                $ajout = $bdd->prepare(
+                                    'INSERT INTO reservations(id_utilisateur, id_evenement, date_reservation) VALUES(?, ?, NOW())'
+                                );
+                                $ajout->execute(array($id_utilisateur, $id_evenement));
+
+                                $bdd->commit();
+
+                                echo '<p class="message-succes">Vous êtes inscrit à cet événement.</p>';
+                                echo '<p>Événement : <strong>' . htmlspecialchars($evenement['titre']) . '</strong></p>';
+                            }
                         }
                     }
+                }
+                catch (Exception $e) {
+                    if ($bdd->inTransaction()) {
+                        $bdd->rollBack();
+                    }
+
+                    echo '<p class="message-erreur">Une erreur est survenue pendant la réservation. Veuillez réessayer.</p>';
                 }
 
                 echo '<p><a href="index.php" class="bouton">Retour aux événements</a></p>';

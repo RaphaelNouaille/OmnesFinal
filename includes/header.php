@@ -1,5 +1,5 @@
 <header>
-    <img src="image\logo.webp" alt="Logo OmnesEvent" class="logo">
+    <img src="image/logo.webp" alt="Logo OmnesEvent" class="logo">
 
     <div class="titre-header">
         <h1>OmnesEvent</h1>

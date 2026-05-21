@@ -35,22 +35,16 @@ include("includes/connexionBDD.php");
                 if ($_SESSION['role'] == 'administrateur') {
                     $requete = $bdd->query(
                         'SELECT evenements.*,
-                        COUNT(reservations.id) AS nombre_inscrits
+                        (SELECT COUNT(*) FROM reservations WHERE reservations.id_evenement = evenements.id) AS nombre_inscrits
                         FROM evenements
-                        LEFT JOIN reservations
-                        ON evenements.id = reservations.id_evenement
-                        GROUP BY evenements.id
                         ORDER BY evenements.date_evenement ASC'
                     );
                 } else {
                     $requete = $bdd->prepare(
                         'SELECT evenements.*,
-                        COUNT(reservations.id) AS nombre_inscrits
+                        (SELECT COUNT(*) FROM reservations WHERE reservations.id_evenement = evenements.id) AS nombre_inscrits
                         FROM evenements
-                        LEFT JOIN reservations
-                        ON evenements.id = reservations.id_evenement
                         WHERE evenements.id_organisateur = ?
-                        GROUP BY evenements.id
                         ORDER BY evenements.date_evenement ASC'
                     );
 

@@ -56,9 +56,15 @@ include("includes/connexionBDD.php");
                         $association != '' &&
                         $capacite_max > 0
                     ) {
+                        $nom_affiche = '';
+
+                        if (isset($_FILES['affiche']) && $_FILES['affiche']['error'] == 0) {
+                            $nom_affiche = time() . '_' . basename($_FILES['affiche']['name']);
+                            move_uploaded_file($_FILES['affiche']['tmp_name'], 'uploads/' . $nom_affiche);
+                        }
                         $requete = $bdd->prepare(
-                        'INSERT INTO evenements(titre, description, date_evenement, lieu, categorie, association, capacite_max, id_organisateur)
-                        VALUES(?, ?, ?, ?, ?, ?, ?, ?)'
+                        'INSERT INTO evenements(titre, description, date_evenement, lieu, categorie, association, capacite_max, id_organisateur, affiche)
+                        VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)'
                         );
 
                         $requete->execute(array(
@@ -69,7 +75,8 @@ include("includes/connexionBDD.php");
                         $categorie,
                         $association,
                         $capacite_max,
-                        $_SESSION['id']
+                        $_SESSION['id'],
+                        $nom_affiche
                         ));
 
                         echo '<p class="message-succes">L’événement a bien été créé.</p>';
@@ -79,7 +86,7 @@ include("includes/connexionBDD.php");
                 }
             ?>
 
-                <form method="post" action="creer_evenement.php" class="formulaire">
+               <form method="post" action="creer_evenement.php" class="formulaire" enctype="multipart/form-data">
                     <p>
                         <label for="titre">Titre :</label>
                         <input type="text" name="titre" id="titre">
@@ -118,6 +125,11 @@ include("includes/connexionBDD.php");
                     <p>
                         <label for="capacite_max">Capacité maximale :</label>
                         <input type="number" name="capacite_max" id="capacite_max" min="1">
+                    </p>
+
+                    <p>
+                        <label for="affiche">Affiche de l’événement :</label>
+                        <input type="file" name="affiche" id="affiche">
                     </p>
 
                     <p>

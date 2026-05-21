@@ -1,4 +1,7 @@
-<?php include("includes/connexionBDD.php"); ?>
+<?php
+session_start();
+include("includes/connexionBDD.php");
+?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -33,10 +36,19 @@
                 if ($nom != '' && $prenom != '' && $email != '' && $mot_de_passe != '') {
                     $mot_de_passe_hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
 
-                    $requete = $bdd->prepare('INSERT INTO utilisateurs(nom, prenom, email, mot_de_passe) VALUES(?, ?, ?, ?)');
-                    $requete->execute(array($nom, $prenom, $email, $mot_de_passe_hash));
+                    $verification = $bdd->prepare('SELECT id FROM utilisateurs WHERE email = ?');
+                    $verification->execute(array($email));
 
-                    echo '<p class="message-succes">Compte créé avec succès. Vous pouvez maintenant vous connecter.</p>';
+                    if ($verification->fetch()) {
+                        echo '<p class="message-erreur">Cet email est déjà utilisé.</p>';
+                    } else {
+                        $requete = $bdd->prepare('INSERT INTO utilisateurs(nom, prenom, email, mot_de_passe) VALUES(?, ?, ?, ?)');
+                        $requete->execute(array($nom, $prenom, $email, $mot_de_passe_hash));
+
+                        echo '<p class="message-succes">Compte créé avec succès. Vous pouvez maintenant vous connecter.</p>';
+                    }
+
+                    $verification->closeCursor();
                 } else {
                     echo '<p class="message-erreur">Tous les champs doivent être remplis.</p>';
                 }

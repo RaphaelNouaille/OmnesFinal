@@ -19,9 +19,8 @@ header {
     width: 300px;
     height: auto;
     position: absolute;
-    left: 0px;
+    left: 0;
     top: 25px;
-    bottom: 25px
 }
 
 .titre-header {
@@ -65,7 +64,6 @@ nav a:hover {
     right: 30px;
     top: 50%;
     transform: translateY(-50%);
-
     color: #666;
     background-color: #f1f1f1;
     font-size: 0.9em;
@@ -83,12 +81,15 @@ main {
 }
 
 .presentation,
-.evenements {
+.evenements,
+.recherche {
     background-color: white;
     padding: 20px;
     margin-bottom: 20px;
     border-radius: 10px;
 }
+
+/* ===== CARTES EVENEMENTS ===== */
 
 .carte-evenement {
     border: 1px solid #ddd;
@@ -117,47 +118,25 @@ main {
     background-color: #e8950f;
 }
 
-/* ===== FOOTER ===== */
-
-footer {
-    text-align: center;
-    background-color: #14213d;
-    color: white;
-    padding: 15px;
-    margin-top: 30px;
+.carte-evenement a.bouton-danger {
+    background-color: #b00020;
 }
 
-/* ===== RESPONSIVE ===== */
-
-@media screen and (max-width: 600px) {
-    header {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .logo {
-        width: 130px;
-        margin-bottom: 10px;
-    }
-
-    .titre-header {
-        position: static;
-        transform: none;
-    }
-
-    .titre-header h1 {
-        font-size: 1.6em;
-    }
-
-    nav a {
-        display: block;
-        margin: 10px 0;
-    }
-
-    main {
-        width: 95%;
-    }
+.carte-evenement a.bouton-danger:hover {
+    background-color: #8b0018;
 }
+
+.carte-evenement a.bouton-secondaire {
+    color: #14213d;
+    background-color: #e5e5e5;
+}
+
+.carte-evenement a.bouton-secondaire:hover {
+    background-color: #d4d4d4;
+}
+
+/* ===== ACCORDEON EVENEMENTS ===== */
+
 .bouton-accordeon {
     width: 100%;
     padding: 15px;
@@ -180,13 +159,21 @@ footer {
     border: 1px solid #ddd;
     border-top: none;
     background-color: white;
+    overflow: hidden;
 }
-.recherche {
-    background-color: white;
-    padding: 20px;
-    margin-bottom: 20px;
-    border-radius: 10px;
+
+/* ===== AFFICHE EVENEMENT ===== */
+
+.affiche-evenement {
+    display: block;
+    width: 320px;
+    max-width: 100%;
+    height: auto;
+    margin: 10px auto 15px auto;
+    border-radius: 8px;
 }
+
+/* ===== RECHERCHE ===== */
 
 .recherche form {
     display: flex;
@@ -212,6 +199,52 @@ footer {
     border-radius: 5px;
 }
 
+/* ===== FORMULAIRES ===== */
+
+.formulaire p {
+    margin-bottom: 15px;
+}
+
+.formulaire label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.formulaire input[type="text"],
+.formulaire input[type="email"],
+.formulaire input[type="password"],
+.formulaire input[type="number"],
+.formulaire input[type="date"],
+.formulaire textarea,
+.formulaire select {
+    width: 100%;
+    max-width: 400px;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: Arial, Verdana, sans-serif;
+}
+
+/* ===== BOUTONS ===== */
+
+.bouton {
+    display: inline-block;
+    margin-top: 15px;
+    color: white;
+    background-color: #fca311;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.bouton:hover {
+    background-color: #e8950f;
+}
+
 .bouton-secondaire {
     display: inline-block;
     margin-left: 10px;
@@ -226,25 +259,16 @@ footer {
 .bouton-secondaire:hover {
     background-color: #d4d4d4;
 }
-.formulaire p {
-    margin-bottom: 15px;
+
+.bouton-danger {
+    background-color: #b00020;
 }
 
-.formulaire label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+.bouton-danger:hover {
+    background-color: #8b0018;
 }
 
-.formulaire input[type="text"],
-.formulaire input[type="email"],
-.formulaire input[type="password"] {
-    width: 100%;
-    max-width: 400px;
-    padding: 9px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
+/* ===== MESSAGES ===== */
 
 .message-succes {
     color: green;
@@ -255,27 +279,176 @@ footer {
     color: red;
     font-weight: bold;
 }
-.utilisateur-connecte {
-    color: #555;
-    font-size: 0.9em;
-    font-weight: normal;
-    margin: 0 20px;
-}
-.formulaire textarea,
-.formulaire select,
-.formulaire input[type="number"],
-.formulaire input[type="date"] {
-    width: 100%;
-    max-width: 400px;
-    padding: 9px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-family: Arial, Verdana, sans-serif;
-}
-.bouton-danger {
-    background-color: #b00020;
+
+/* ===== CALENDRIER ===== */
+
+#calendrier-evenements {
+    margin-top: 20px;
 }
 
-.bouton-danger:hover {
-    background-color: #8b0018;
+.fc {
+    font-family: Arial, Verdana, sans-serif;
+}
+
+.fc .fc-toolbar-title {
+    color: #14213d;
+    font-size: 1.5em;
+}
+
+.fc .fc-button-primary {
+    background-color: #14213d;
+    border-color: #14213d;
+}
+
+.fc .fc-button-primary:hover,
+.fc .fc-button-primary:focus {
+    background-color: #1f3158;
+    border-color: #1f3158;
+}
+
+.fc .fc-event {
+    background-color: #fca311;
+    border-color: #e8950f;
+    color: white;
+    cursor: pointer;
+}
+
+/* ===== TABLEAUX ===== */
+
+.tableau {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tableau th,
+.tableau td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+.tableau th {
+    background-color: #14213d;
+    color: white;
+}
+
+.tableau tr:nth-child(even) {
+    background-color: #f4f6f8;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    text-align: center;
+    background-color: #14213d;
+    color: white;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+/* ===== RESPONSIVE TELEPHONE ===== */
+
+@media screen and (max-width: 600px) {
+    header {
+        min-height: 140px;
+        padding: 15px;
+    }
+
+    .logo {
+        width: 120px;
+        top: 15px;
+        left: 10px;
+    }
+
+    .titre-header {
+        padding-top: 35px;
+    }
+
+    .titre-header h1 {
+        font-size: 1.6em;
+    }
+
+    .titre-header p {
+        font-size: 0.9em;
+    }
+
+    nav {
+        padding: 15px 5px;
+    }
+
+    nav a {
+        display: block;
+        margin: 10px 0;
+    }
+
+    .utilisateur-connecte {
+        position: static;
+        transform: none;
+        display: inline-block;
+        margin-top: 10px;
+    }
+
+    main {
+        width: 95%;
+        margin: 15px auto;
+    }
+
+    .presentation,
+    .evenements,
+    .recherche {
+        padding: 12px;
+    }
+
+    .carte-evenement {
+        padding: 8px;
+    }
+
+    .bouton-accordeon {
+        padding: 10px;
+        font-size: 0.9em;
+    }
+
+    .details-evenement {
+        padding: 8px;
+    }
+
+    .affiche-evenement {
+        width: 150px;
+        max-width: 150px;
+        height: auto;
+        margin: 10px auto 15px auto;
+    }
+
+    .recherche form {
+        display: block;
+    }
+
+    .recherche p {
+        margin-bottom: 12px;
+    }
+
+    .bouton,
+    .bouton-secondaire {
+        display: block;
+        width: fit-content;
+        margin: 10px 0;
+    }
+
+    .tableau {
+        font-size: 0.8em;
+    }
+
+    .fc .fc-toolbar {
+        display: block;
+        text-align: center;
+    }
+
+    .fc .fc-toolbar-chunk {
+        margin-bottom: 10px;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 1.2em;
+    }
 }
